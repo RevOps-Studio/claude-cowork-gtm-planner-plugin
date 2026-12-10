@@ -11,26 +11,22 @@ both arms proves nothing — Claude was already doing it.
 
 ## Run it
 
-Pin both models. Without `--model`, the agents under test run on whatever your
-Claude Code default is today, and a model change then reads as a plugin
-change: a stronger baseline shrinks `Δ` without the plugin doing anything
-differently.
+Run the suite with Claude Code's own plugin eval command, from the plugin's
+root folder; its help and documentation list every option. Four of them
+matter here:
 
-```bash
-claude plugin eval . --trust-plugin --model claude-opus-5 --judge-model claude-sonnet-5-5 -j 4
-```
+- **Pin both models**, the one under test and the judge. Without them, the
+  agents run on whatever your Claude Code default is today, and a model
+  change then reads as a plugin change: a stronger baseline shrinks `Δ`
+  without the plugin doing anything differently.
+- **Keep the temporary folders** if you need each run's `trace.jsonl`, which
+  is the only record of which tools a run actually called. The HTML report
+  doesn't include it.
+- **Skip the baseline arm and run one case once** while iterating on a
+  rubric.
+- **Set a cost ceiling.** A full pass is 8 cases × 3 runs × 2 arms.
 
-Add `--keep-temp` to keep each run's `trace.jsonl`, which is the only record of
-which tools a run actually called. The HTML report doesn't include it.
-
-While iterating on a rubric, skip the baseline arm and run each case once:
-
-```bash
-claude plugin eval . --trust-plugin --ablation none --runs 1 --case gate-blocks-premature-positioning
-```
-
-By tag: `--tag gates`, `--tag no-invented-data`, `--tag method`. A full pass
-is 8 cases × 3 runs × 2 arms, so put a ceiling on it with `--max-cost-usd`.
+Cases can also be selected by tag: `gates`, `no-invented-data`, `method`.
 
 ## The cases
 
