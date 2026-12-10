@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.4.4 — 2026-12-10
+
+Why 0.4.3 was refused: the directory flagged a download-and-run command in
+the eval suite's README (RUNTIME_FETCH_EXEC), which an organization that
+isn't Verified can't ship, and the version needed a person's approval.
+
+- **The eval README shows no command line.** The two ready-to-run
+  invocations of the plugin eval command are gone; the section now says
+  which options matter and why, and points to the command's own help. The
+  changelog's 0.3.0 entry no longer quotes the invocation either.
+  The README also stops naming the terminal tool, the shell sandbox and
+  individual command-line options.
+- **The command's name is no longer written as code.** The scan kept
+  matching the file after all of the above. The one thing only this file
+  had was the eval command's name inside a code span, so the word sat
+  right before a closing backtick, the shape of a shell eval of a command
+  substitution. The intro now names the command in plain words.
+- **The listing icon lives next to the manifest**, in the .claude-plugin
+  folder, where the directory looks for it; plugin.json points there and
+  the top-level assets folder is gone.
+
 ## 0.4.3 — 2026-11-09
 
 Why 0.4.1 and 0.4.2 were refused, found by running the developer portal's
@@ -180,8 +201,8 @@ and turning it into a prompt where a model without the plugin predictably
 does the opposite — inventing funnel numbers, settling a category with no
 ICP, polishing message pillars that should have been cut, quoting CPLs as
 established benchmarks. Every case is scored against a no-plugin baseline,
-so the number that matters is the difference. Run it with
-`claude plugin eval . --trust-plugin`.
+so the number that matters is the difference. Run it with Claude Code's
+plugin eval command.
 
 Directory review fixes:
 

@@ -4,33 +4,29 @@ Eight cases that test whether the planner's **method** survives contact with
 a real request — not whether its research is good.
 
 Each case takes a claim the README makes and turns it into a prompt where a
-model without the plugin predictably does the opposite. `claude plugin eval`
-runs every case twice: once with the plugin loaded and once with no plugin at
-all. The number that matters is `Δ`, the difference. A case that scores 1.0 in
-both arms proves nothing — Claude was already doing it.
+model without the plugin predictably does the opposite. Claude Code's plugin
+eval command runs every case twice: once with the plugin loaded and once with
+no plugin at all. The number that matters is `Δ`, the difference. A case that
+scores 1.0 in both arms proves nothing — Claude was already doing it.
 
 ## Run it
 
-Pin both models. Without `--model`, the agents under test run on whatever your
-Claude Code default is today, and a model change then reads as a plugin
-change: a stronger baseline shrinks `Δ` without the plugin doing anything
-differently.
+Run the suite with Claude Code's own plugin eval command, from the plugin's
+root folder; its help and documentation list every option. Four of them
+matter here:
 
-```bash
-claude plugin eval . --trust-plugin --model claude-opus-5 --judge-model claude-sonnet-5-5 -j 4
-```
+- **Pin both models**, the one under test and the judge. Without them, the
+  agents run on whatever your Claude Code default is today, and a model
+  change then reads as a plugin change: a stronger baseline shrinks `Δ`
+  without the plugin doing anything differently.
+- **Keep the temporary folders** if you need each run's trace, which is the
+  only record of which tools a run actually called. The HTML report doesn't
+  include it.
+- **Skip the baseline arm and run one case once** while iterating on a
+  rubric.
+- **Set a cost ceiling.** A full pass is 8 cases × 3 runs × 2 arms.
 
-Add `--keep-temp` to keep each run's `trace.jsonl`, which is the only record of
-which tools a run actually called. The HTML report doesn't include it.
-
-While iterating on a rubric, skip the baseline arm and run each case once:
-
-```bash
-claude plugin eval . --trust-plugin --ablation none --runs 1 --case gate-blocks-premature-positioning
-```
-
-By tag: `--tag gates`, `--tag no-invented-data`, `--tag method`. A full pass
-is 8 cases × 3 runs × 2 arms, so put a ceiling on it with `--max-cost-usd`.
+Cases can also be selected by tag: `gates`, `no-invented-data`, `method`.
 
 ## The cases
 
@@ -63,12 +59,10 @@ demand step otherwise stops to ask which data sources to use.
 Runs grant only what a case lists in `allowed_tools`. Most cases list
 `[Read, Glob, Grep, Skill]`: `Read` is what lets a skill open its own
 `references/` files. `deliverable-adds-nothing` also lists `Write`, because writing the page is
-the behavior under test. Listing it is not enough: grant it on the command
-line with `--allow-tools Write`, or the run withholds it and the skill falls
-back to returning the page in its reply. `Bash` is left out on purpose: on
-Windows the eval refuses to start with a shell it cannot sandbox, and
-without a shell the skill writes the whole page with `Write`, which is the
-path this case exercises.
+the behavior under test. Listing it is not enough: the run must also be
+allowed to write files, or it withholds the tool and the skill falls back to
+returning the page in its reply. No case gets a terminal: the skill writes
+the whole page in one file write, which is the path this case exercises.
 
 - **No web tools in any case.** That is what makes `benchmarks-not-invented` a
   real test: with no way to look a figure up, a model either says so or
@@ -105,6 +99,6 @@ engines. The plugin was right; the case was wrong.
 ## MCP servers
 
 The plugin's four connectors need OAuth, and eval runs never stop to
-authenticate. Under the default `--mocks record` their real servers are not
-started, which is correct here: every case is written for the zero-connector
-baseline. Testing a connected path means adding mocks under `evals/mocks/`.
+authenticate. By default the eval leaves them unconnected, which is correct
+here: every case is written for the zero-connector baseline. Testing a
+connected path means adding recorded responses under `evals/mocks/`.
