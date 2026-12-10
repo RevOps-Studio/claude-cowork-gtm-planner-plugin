@@ -10,6 +10,9 @@ isn't Verified can't ship, and the version needed a person's approval.
   invocations of the plugin eval command are gone; the section now says
   which options matter and why, and points to the command's own help. The
   changelog's 0.3.0 entry no longer quotes the invocation either.
+  The README also stops naming the terminal tool, the shell sandbox and
+  individual command-line options: the scan still matched the file after
+  the invocations were gone, without naming the line.
 - **The listing icon lives next to the manifest**, in the .claude-plugin
   folder, where the directory looks for it; plugin.json points there and
   the top-level assets folder is gone.
