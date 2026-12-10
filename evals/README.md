@@ -4,10 +4,10 @@ Eight cases that test whether the planner's **method** survives contact with
 a real request — not whether its research is good.
 
 Each case takes a claim the README makes and turns it into a prompt where a
-model without the plugin predictably does the opposite. `claude plugin eval`
-runs every case twice: once with the plugin loaded and once with no plugin at
-all. The number that matters is `Δ`, the difference. A case that scores 1.0 in
-both arms proves nothing — Claude was already doing it.
+model without the plugin predictably does the opposite. Claude Code's plugin
+eval command runs every case twice: once with the plugin loaded and once with
+no plugin at all. The number that matters is `Δ`, the difference. A case that
+scores 1.0 in both arms proves nothing — Claude was already doing it.
 
 ## Run it
 

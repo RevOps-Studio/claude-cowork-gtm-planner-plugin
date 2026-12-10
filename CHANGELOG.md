@@ -11,8 +11,12 @@ isn't Verified can't ship, and the version needed a person's approval.
   which options matter and why, and points to the command's own help. The
   changelog's 0.3.0 entry no longer quotes the invocation either.
   The README also stops naming the terminal tool, the shell sandbox and
-  individual command-line options: the scan still matched the file after
-  the invocations were gone, without naming the line.
+  individual command-line options.
+- **The command's name is no longer written as code.** The scan kept
+  matching the file after all of the above. The one thing only this file
+  had was the eval command's name inside a code span, so the word sat
+  right before a closing backtick, the shape of a shell eval of a command
+  substitution. The intro now names the command in plain words.
 - **The listing icon lives next to the manifest**, in the .claude-plugin
   folder, where the directory looks for it; plugin.json points there and
   the top-level assets folder is gone.
