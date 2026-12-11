@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.4.5 — 2026-12-11
+
+0.4.4 cleared the directory's lints and its policy stage refused it anyway,
+with the message that the plugin signs in with a key or account or sends
+data somewhere that needs a person's approval. Reading the Software
+Directory Policy against the plugin file by file left one mismatch: a
+plugin may connect to connectors approved in the directory, and one of the
+four entries wasn't one.
+
+- **HubSpot now points at the directory's HubSpot connector.** The entry
+  used the vendor's general endpoint, mcp.hubspot.com, which is not the URL
+  of the connector listed in the directory and where Claude cannot complete
+  the sign-in by itself. It is now mcp.hubspot.com/anthropic, the listed
+  connector. In Claude Code the old entry failed to connect.
+- **Similarweb is written exactly as the directory lists it**, with the
+  trailing slash. Notion and Ahrefs already matched.
+- The connectors page and the README say that each URL is the one the
+  vendor's connector has in the directory.
+
 ## 0.4.4 — 2026-12-10
 
 Why 0.4.3 was refused: the directory flagged a download-and-run command in

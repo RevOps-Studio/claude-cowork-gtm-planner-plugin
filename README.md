@@ -95,7 +95,8 @@ are written by Claude from a design specification in Markdown; the plugin
 ships no HTML or CSS. It reads nothing
 from your environment, your shell profile, your `.env` files or your
 keychain, and it sends no token anywhere. Every connector in `.mcp.json` is
-an official remote MCP server from its own vendor, declared as a plain
+an official remote MCP server from its own vendor, at the URL that vendor's
+connector has in Anthropic's Connectors Directory, declared as a plain
 `https://` endpoint with no headers and no environment variables; the Claude
 client performs the OAuth flow and holds the resulting token. Revoking a
 connector in Claude is enough to cut the planner off from it.

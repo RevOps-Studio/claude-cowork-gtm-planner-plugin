@@ -14,10 +14,13 @@ fallbacks explicitly. Estimates are always labeled.
 | **Ahrefs** | 2, 4 | Competitor organic footprint, keyword volumes | SEO metrics for named domains | Nothing | **Ahrefs plan with API access** | Web research on visible content/SERPs |
 | Google Drive *(native, no MCP)* | 1 | Reads the user's decks/docs at intake | Files the user points to | Nothing | Standard Claude integration | User uploads files in chat |
 
-**Endpoints** (defined in `.mcp.json`): mcp.hubspot.com ·
+**Endpoints** (defined in `.mcp.json`): mcp.hubspot.com/anthropic ·
 mcp.notion.com/mcp · mcp.similarweb.com · api.ahrefs.com/mcp/mcp. All are
-official remote MCP servers from their vendors, listed in Anthropic's
-Connectors Directory. Each is declared as a plain `https://` endpoint with
+official remote MCP servers from their vendors, and each URL is the one
+that vendor's connector has in Anthropic's Connectors Directory, so the
+planner connects to nothing the directory hasn't approved and a user who
+already has the connector sees one set of tools, not two. Each is declared
+as a plain `https://` endpoint with
 no `headers` and no `env` block. Authentication is OAuth handled by the
 Claude client: the plugin never sees, reads or stores a credential, and it
 never reads one from the user's environment, shell profile, `.env` files or

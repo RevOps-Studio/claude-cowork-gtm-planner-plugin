@@ -2,7 +2,7 @@
   "mcpServers": {
     "hubspot": {
       "type": "http",
-      "url": "https://mcp.hubspot.com"
+      "url": "https://mcp.hubspot.com/anthropic"
     },
     "notion": {
       "type": "http",
@@ -10,7 +10,7 @@
     },
     "similarweb": {
       "type": "http",
-      "url": "https://mcp.similarweb.com"
+      "url": "https://mcp.similarweb.com/"
     },
     "ahrefs": {
       "type": "http",
